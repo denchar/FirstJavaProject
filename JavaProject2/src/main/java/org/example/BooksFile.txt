@@ -1,0 +1,16 @@
+{
+   [
+   book_title_1, author_name_1, 255, 2005,
+   book_title_2, author_name_2, 66, 1996,
+   book_title_3, author_name_3, 77, 1997,
+   book_title_4, author_name_4, 88, 1998,
+   book_title_5, author_name_5, 990, 1999,
+   book_title_6, author_name_6, 52, null,
+   book_title_7, author_name_7, 62, 2007,
+   book_title_8, author_name_8, 8, ,
+   book_title_9, author_name_9, 82, 2018,
+   book_title_10, author_name_10, 92, 2019,
+   book_title_11, author_name_11, 375, 2015,
+   book_title_12, author_name_12, 091, 2008
+   ]
+}
