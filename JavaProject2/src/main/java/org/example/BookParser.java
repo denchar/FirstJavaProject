@@ -44,8 +44,12 @@ public class BookParser {
             String author = normalize(tokens[i + 1]);
             Integer pages = parseInteger(tokens[i + 2], "pages");
             Optional<Integer> year = parseIntegerOptional(tokens[i + 3], "year");
+            if (year != null) {
+                books.add(new Book(title, author, pages, year.get()));
+            } else {
+                books.add(new Book(title, author, pages));
+            }
 
-            books.add(new Book(title, author, pages, year));
         }
 
         return books;
@@ -77,7 +81,7 @@ public class BookParser {
      */
     private static Integer parseInteger(String value, String fieldName) {
         if (value == null || value.trim().isEmpty()) {
-            System.out.println("Значение поля " + fieldName + ": " + value + " Значение по умолчанию 0" );
+            System.out.println("Значение поля " + fieldName + ": " + value + " Значение по умолчанию 0");
             return 0;
         }
         try {
@@ -87,9 +91,10 @@ public class BookParser {
             return 0;
         }
     }
+
     private static Optional<Integer> parseIntegerOptional(String value, String fieldName) {
         if (value == null || value.trim().isEmpty()) {
-            System.out.println("Значение поля " + fieldName + ": " + value + " Значение по умолчанию null" );
+            System.out.println("Значение поля " + fieldName + ": " + value + " Значение по умолчанию null");
             return null;
         }
         try {

@@ -8,13 +8,20 @@ public class Book {
     private final String title;
     private final String authorName;
     private final Integer pages;
-    private final Optional<Integer> year;
+    private final Integer year;
 
-    public Book(String title, String authorName, Integer pages, Optional<Integer> year) {
+    public Book(String title, String authorName, Integer pages, Integer year) {
         this.title = title;
         this.authorName = authorName;
         this.pages = pages;
         this.year = year;
+    }
+
+    public Book(String title, String authorName, Integer pages) {
+        this.title = title;
+        this.authorName = authorName;
+        this.pages = pages;
+        this.year = null;
     }
 
     public String getTitle() {
@@ -30,7 +37,7 @@ public class Book {
     }
 
     public Optional<Integer> getYear() {
-        return year;
+       return Optional.ofNullable(this.year);
     }
 
     @Override
