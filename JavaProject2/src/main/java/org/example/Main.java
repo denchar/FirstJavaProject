@@ -39,14 +39,16 @@ public class Main {
                     )
                     .limit(3)
                     .map(Book::getYear)
-                    .peek(item -> {
+                    .findFirst()
+                    .ifPresent(item -> {
                         if (item.isPresent()) {
                             System.out.println("Год выпуска книги " + item.get());
                         } else {
                             System.out.println("Такая книга отсутствует ");
                         }
-                    })
-                    .findFirst();
+                    });
+
+            ;
 
 
         } catch (FileNotFoundException e) {
